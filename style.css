@@ -543,98 +543,149 @@ body{
   font-weight:600;
 }
 
-
 /* BLOG SECTION ----------------------------------*/
 
-.blog{
-  padding:80px;
+.blog {
+  padding: 80px;
+  text-align: center;
+  background: white;
 
-  text-align:center;
-
-  background:white;
+  overflow: hidden;
 }
 
-.blog h2{
-  font-size:42px;
-
-  color:#4d4d4d;
+.blog h2 {
+  font-size: 42px;
+  color: #4d4d4d;
 }
 
-.blog-subtitle{
-  max-width:700px;
-
-  margin:20px auto 0;
-
-  color:#717171;
-
-  line-height:1.7;
+.blog-subtitle {
+  max-width: 700px;
+  margin: 20px auto 0;
+  color: #717171;
+  line-height: 1.7;
 }
 
 
-/* BLOG CARDS */
+/* BLOG CARDS SLIDER */
 
 .blog-cards{
-  display:grid;
-
-  grid-template-columns:repeat(3,1fr);
+  display:flex;
 
   gap:30px;
 
+  width:max-content;
+
   margin-top:50px;
+
+  animation: infiniteSlide 15s linear infinite;
 }
+
+
+/* PAUSE ON HOVER */
+
+/* .blog-cards:hover {
+  animation-play-state: paused;
+} */
 
 
 /* SINGLE CARD */
 
-.blog-card{
-  position:relative;
+.blog-card {
+  position: relative;
+
+  min-width: 350px;
+
+  flex-shrink: 0;
 }
 
-.blog-card img{
-  width:100%;
 
-  border-radius:12px;
+
+
+.blog-card img {
+  width: 100%;
+
+  border-radius: 12px;
+
+  display: block;
 }
 
 
 /* OVERLAY CONTENT */
 
-.blog-content{
-  background:#f5f7fa;
+.blog-content {
+  background: #f5f7fa;
 
-  width:85%;
+  width: 85%;
 
-  margin:auto;
+  margin: auto;
 
-  padding:25px;
+  padding: 25px;
 
-  border-radius:12px;
+  border-radius: 12px;
 
-  position:relative;
+  position: relative;
 
-  top:-70px;
+  top: -70px;
 
-  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
 }
 
-.blog-content h3{
-  color:#4d4d4d;
+.blog-content h3 {
+  color: #4d4d4d;
 
-  line-height:1.5;
+  line-height: 1.5;
 
-  font-size:22px;
+  font-size: 22px;
 }
 
-.blog-content a{
-  display:inline-block;
+.blog-content a {
+  display: inline-block;
 
-  margin-top:20px;
+  margin-top: 20px;
 
-  text-decoration:none;
+  text-decoration: none;
 
-  color:#4caf4f;
+  color: #4caf4f;
 
-  font-weight:600;
+  font-weight: 600;
+}
+
+
+/* AUTO SLIDE ANIMATION */
+
+@keyframes infiniteSlide {
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(-50%);
+  }
+
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .blog {
+    padding: 50px 20px;
+  }
+
+  .blog h2 {
+    font-size: 32px;
+  }
+
+  .blog-card {
+    min-width: 280px;
+  }
+
+  .blog-content h3 {
+    font-size: 18px;
+  }
+
 }
 
 
